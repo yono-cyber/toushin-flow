@@ -471,7 +471,7 @@ function crc32(str){
 }
 let SERIES = null;
 async function loadSeries(id){
-  if (!SERIES) SERIES = fetch(`series.json?v=${encodeURIComponent(META.updated)}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  if (!SERIES) { const v = encodeURIComponent(META.updated); const get = n => fetch(`${n}?v=${v}`).then(r => r.ok ? r.json() : null).catch(() => null); SERIES = Promise.all([get('series_1.json'), get('series_2.json')]).then(([a, b]) => (a && b) ? Object.assign({}, a, b) : get('series.json').then(x => x || {})); }
   return (await SERIES)[id] || [];
 }
 let DIVS = null;
